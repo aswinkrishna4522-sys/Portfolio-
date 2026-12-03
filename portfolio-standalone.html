@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #0b1117;
+      --panel: #14212a;
+      --mint: #83f3d0;
+      --white: #eef7f4;
+      --muted: #91a39f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.7;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+      background: #0b1117ee;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #ffffff15;
+    }
+
+    .logo {
+      color: var(--mint);
+      font-size: 28px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: white;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--mint);
+    }
+
+    #menu {
+      display: none;
+      color: var(--mint);
+      background: none;
+      border: none;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 10%;
+      gap: 50px;
+    }
+
+    .tag, .number {
+      color: var(--mint);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 85px);
+      line-height: 1.08;
+      letter-spacing: -4px;
+      margin-bottom: 25px;
+    }
+
+    h1 span, h2 span {
+      color: var(--mint);
+    }
+
+    .intro {
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--mint);
+      color: #07140f;
+      text-decoration: none;
+      padding: 14px 22px;
+      font-size: 12px;
+      font-weight: 800;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      background: white;
+    }
+
+    .gear {
+      text-align: center;
+      color: var(--mint);
+      letter-spacing: 3px;
+      font-size: 10px;
+    }
+
+    .gear-circle {
+      font-size: 190px;
+      border: 1px solid #83f3d055;
+      border-radius: 50%;
+      width: 300px;
+      height: 300px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 20px;
+      animation: rotate 25s linear infinite;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    section:not(.hero) {
+      padding: 100px 10%;
+      border-top: 1px solid #ffffff12;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    section:not(.hero).visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: clamp(32px, 5vw, 55px);
+      line-height: 1.2;
+      margin-bottom: 25px;
+      letter-spacing: -2px;
+    }
+
+    section p:not(.number):not(.tag) {
+      color: var(--muted);
+      max-width: 750px;
+      margin-bottom: 15px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid #ffffff18;
+      padding: 30px;
+      margin-top: 25px;
+      transition: .3s;
+    }
+
+    .card:hover {
+      border-color: var(--mint);
+      transform: translateY(-5px);
+    }
+
+    .status {
+      display: inline-block;
+      color: var(--mint);
+      border: 1px solid #83f3d055;
+      padding: 7px 12px;
+      font-size: 10px;
+      margin-top: 15px;
+      letter-spacing: 2px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .grid .card {
+      margin: 0;
+    }
+
+    .grid h3 {
+      margin-bottom: 12px;
+    }
+
+    .project {
+      padding: 50px;
+      background: linear-gradient(135deg, #18342f, #14212a);
+    }
+
+    .note {
+      font-size: 11px;
+      margin-top: 15px;
+    }
+
+    footer {
+      padding: 35px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #ffffff18;
+    }
+
+    footer p, footer a:last-child {
+      font-size: 10px;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    @media (max-width: 700px) {
+      header { padding: 18px 6%; }
+
+      #menu { display: block; }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: var(--panel);
+        flex-direction: column;
+      }
+
+      nav.open { display: flex; }
+
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 75px 7%;
+      }
+
+      h1 { letter-spacing: -2px; }
+
+      .gear-circle {
+        width: 220px;
+        height: 220px;
+        font-size: 130px;
+      }
+
+      section:not(.hero) { padding: 75px 7%; }
+
+      .grid { grid-template-columns: 1fr; }
+
+      .project { padding: 28px; }
+
+      footer {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">DEV<span>.</span></a>
+    <nav id="nav">
+      <a href="#about">ABOUT</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <button id="menu" aria-label="Toggle Menu">&#9776;</button>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="tag">PORTFOLIO // 2026</p>
+      <h1>Building <span>Digital</span> Experiences.</h1>
+      <p class="intro">A clean, responsive developer portfolio template crafted with modern CSS and vanilla JavaScript.</p>
+      <a href="#projects" class="btn">VIEW PROJECTS</a>
+    </div>
+    <div class="gear">
+      <div class="gear-circle">&#9881;</div>
+      <p>SYSTEMS ONLINE</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="number">01 // ABOUT</p>
+    <h2>Driven by <span>Precision</span> &amp; Code.</h2>
+    <p>Replace this section with your personal bio, background, and technical focus areas.</p>
+    <div class="card">
+      <h3>Current Focus</h3>
+      <p>Designing scalable web applications and interactive user interfaces.</p>
+      <span class="status">AVAILABLE FOR WORK</span>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="number">02 // CAPABILITIES</p>
+    <h2>Technical <span>Stack</span>.</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Frontend Development</h3>
+        <p>HTML5, CSS3, Modern JavaScript, Responsive Design, Accessibility.</p>
+      </div>
+      <div class="card">
+        <h3>Backend &amp; Tools</h3>
+        <p>Node.js, Python, REST APIs, Git, Cloud Deployment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="number">03 // FEATURED WORK</p>
+    <h2>Selected <span>Projects</span>.</h2>
+    <div class="card project">
+      <h3>Project Showcase</h3>
+      <p>Highlight your flagship project here with key metrics, architecture notes, and links to live demos.</p>
+      <p class="note">TECH STACK: HTML &bull; CSS &bull; JAVASCRIPT</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <a href="#" class="logo">DEV<span>.</span></a>
+    <p>&copy; 2026 ALL RIGHTS RESERVED</p>
+    <a href="#">BACK TO TOP &uarr;</a>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menu");
+    const nav = document.getElementById("nav");
+
+    // Mobile navigation
+    menuButton.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+
+    // Close menu after selecting a section
+    document.querySelectorAll("nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+      });
+    });
+
+    // Simple reveal animation
+    const sections = document.querySelectorAll("section");
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
